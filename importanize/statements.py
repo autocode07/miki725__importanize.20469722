@@ -53,7 +53,8 @@ class ImportLeaf(ComparatorMixin):
                              self.as_string()))
 
     def __hash__(self):
-        return hash(self.as_string())
+        """TODO: Implement this function"""
+        pass
 
     def __eq__(self, other):
         return self.name == other.name
