@@ -63,9 +63,9 @@ class ImportLeaf(ComparatorMixin):
             if obj.name.isupper():
                 return 'upper'
             elif obj.name.islower():
-                return 'lower'
-            else:
                 return 'mixed'
+            else:
+                return 'lower'
 
         self_type = _type(self)
         other_type = _type(other)
