@@ -14,7 +14,7 @@ DOTS = re.compile(r'^(\.+)(.*)')
 
 
 @python_2_unicode_compatible
-class ImportLeaf(ComparatorMixin):
+class ImportLeaf():
     """
     Data-structure about each import statement leaf-module.
 
