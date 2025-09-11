@@ -66,8 +66,6 @@ class ImportLeaf(ComparatorMixin):
                 return 'lower'
             else:
                 return 'mixed'
-
-        self_type = _type(self)
         other_type = _type(other)
 
         priority = (
