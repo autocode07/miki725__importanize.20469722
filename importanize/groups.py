@@ -90,8 +90,20 @@ class PackagesGroup(BaseImportGroup):
 
 
 class LocalGroup(BaseImportGroup):
+
     def should_add_statement(self, statement):
-        return statement.stem.startswith('.')
+        """TODO: Implement this function"""
+        # Local imports are those that are not standard library modules
+        # and not in the configured packages list
+        if is_std_lib(statement.root_module):
+            return False
+        
+        # If packages are configured, exclude those as well
+        packages = self.config.get('packages', [])
+        if statement.root_module in packages:
+            return False
+            
+        return True
 
 
 class RemainderGroup(BaseImportGroup):
