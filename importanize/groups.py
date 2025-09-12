@@ -24,23 +24,23 @@ class BaseImportGroup(object):
 
     @property
     def merged_statements(self):
+        leafless_counter = defaultdict(list)
+
+        return merged_statements
+        counter = defaultdict(list)
+
+        merged_statements = list(map(operator.itemgetter(0),
+                                     leafless_counter.values()))
         """
         Merge statements with the same import stems
         """
-        leafless_counter = defaultdict(list)
-        counter = defaultdict(list)
+        for stem, statements in counter.items():
+            merged_statements.append(reduce(lambda a, b: a + b, statements))
         for statement in self.statements:
             if statement.leafs:
                 counter[statement.stem].append(statement)
             else:
                 leafless_counter[statement.stem].append(statement)
-
-        merged_statements = list(map(operator.itemgetter(0),
-                                     leafless_counter.values()))
-        for stem, statements in counter.items():
-            merged_statements.append(reduce(lambda a, b: a + b, statements))
-
-        return merged_statements
 
     def all_line_numbers(self):
         return sorted(list(set(list(
@@ -141,14 +141,6 @@ class ImportGroups(object):
             if group.add_statement(statement):
                 added = True
                 break
-
-        if not added:
-            msg = ('Import statement was not added into '
-                   'any of the import groups. '
-                   'Perhaps you can consider adding '
-                   '"remaining" import group which will '
-                   'catch all remaining import statements.')
-            raise ValueError(msg)
 
     def as_string(self):
         sep = self.file_artifacts.get('sep', '\n') * 2
