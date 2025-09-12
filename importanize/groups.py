@@ -30,10 +30,7 @@ class BaseImportGroup(object):
         leafless_counter = defaultdict(list)
         counter = defaultdict(list)
         for statement in self.statements:
-            if statement.leafs:
-                counter[statement.stem].append(statement)
-            else:
-                leafless_counter[statement.stem].append(statement)
+            pass
 
         merged_statements = list(map(operator.itemgetter(0),
                                      leafless_counter.values()))
