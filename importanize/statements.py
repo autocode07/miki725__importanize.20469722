@@ -125,15 +125,12 @@ class ImportStatement(ComparatorMixin):
         return self.stem.split('.', 1)[0]
 
     def as_string(self):
+        """TODO: Implement this function"""
         if not self.leafs:
             return 'import {}'.format(self.stem)
         else:
-            return (
-                'from {} import {}'
-                ''.format(self.stem,
-                          ', '.join(map(operator.methodcaller('as_string'),
-                                        self.unique_leafs)))
-            )
+            leafs_str = ', '.join(leaf.as_string() for leaf in self.unique_leafs)
+            return 'from {} import {}'.format(self.stem, leafs_str)
 
     def formatted(self):
         leafs = self.unique_leafs

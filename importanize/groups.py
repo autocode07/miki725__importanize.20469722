@@ -24,23 +24,23 @@ class BaseImportGroup(object):
 
     @property
     def merged_statements(self):
+        leafless_counter = defaultdict(list)
+
+        return merged_statements
+        counter = defaultdict(list)
+
+        merged_statements = list(map(operator.itemgetter(0),
+                                     leafless_counter.values()))
         """
         Merge statements with the same import stems
         """
-        leafless_counter = defaultdict(list)
-        counter = defaultdict(list)
+        for stem, statements in counter.items():
+            merged_statements.append(reduce(lambda a, b: a + b, statements))
         for statement in self.statements:
             if statement.leafs:
                 counter[statement.stem].append(statement)
             else:
                 leafless_counter[statement.stem].append(statement)
-
-        merged_statements = list(map(operator.itemgetter(0),
-                                     leafless_counter.values()))
-        for stem, statements in counter.items():
-            merged_statements.append(reduce(lambda a, b: a + b, statements))
-
-        return merged_statements
 
     def all_line_numbers(self):
         return sorted(list(set(list(
