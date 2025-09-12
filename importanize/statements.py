@@ -44,6 +44,7 @@ class ImportLeaf(ComparatorMixin):
         return string
 
     def __str__(self):
+        """TODO: Implement this function"""
         return self.as_string()
 
     def __repr__(self):
@@ -60,9 +61,11 @@ class ImportLeaf(ComparatorMixin):
 
     def __gt__(self, other):
         def _type(obj):
-            if obj.name.isupper():
+            """TODO: Implement this function"""
+            name = obj.name
+            if name.isupper():
                 return 'upper'
-            elif obj.name.islower():
+            elif name.islower():
                 return 'lower'
             else:
                 return 'mixed'
