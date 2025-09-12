@@ -59,27 +59,7 @@ class ImportLeaf(ComparatorMixin):
         return self.name == other.name
 
     def __gt__(self, other):
-        def _type(obj):
-            if obj.name.isupper():
-                return 'upper'
-            elif obj.name.islower():
-                return 'lower'
-            else:
-                return 'mixed'
-
-        self_type = _type(self)
-        other_type = _type(other)
-
-        priority = (
-            'upper',
-            'mixed',
-            'lower',
-        )
-
-        if self_type != other_type:
-            return priority.index(self_type) > priority.index(other_type)
-
-        return self.name > other.name
+        return self.as_string() > other.as_string()
 
 
 @python_2_unicode_compatible

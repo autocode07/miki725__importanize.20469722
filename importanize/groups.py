@@ -77,16 +77,15 @@ class StdLibGroup(BaseImportGroup):
 
 
 class PackagesGroup(BaseImportGroup):
+
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         super(PackagesGroup, self).__init__(*args, **kwargs)
 
-        if 'packages' not in self.config:
-            msg = ('"package" config must be supplied '
-                   'for packages import group')
-            raise ValueError(msg)
-
     def should_add_statement(self, statement):
-        return statement.root_module in self.config.get('packages', [])
+        """TODO: Implement this function"""
+        return (not is_std_lib(statement.root_module) and 
+                not statement.stem.startswith('.'))
 
 
 class LocalGroup(BaseImportGroup):
