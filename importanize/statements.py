@@ -63,9 +63,9 @@ class ImportLeaf(ComparatorMixin):
             if obj.name.isupper():
                 return 'upper'
             elif obj.name.islower():
-                return 'lower'
-            else:
                 return 'mixed'
+            else:
+                return 'lower'
 
         self_type = _type(self)
         other_type = _type(other)
@@ -201,19 +201,6 @@ class ImportStatement(ComparatorMixin):
                    ''.format(self.__class__.__module__,
                              self.__class__.__name__,
                              self.as_string()))
-
-    def __add__(self, other):
-        """
-        Combined two import statements into a single statement.
-        This requires both import statements to have the same stem.
-        """
-        assert self.stem == other.stem
-
-        return ImportStatement(
-            line_numbers=self.line_numbers + other.line_numbers,
-            stem=self.stem,
-            leafs=self.leafs + other.leafs,
-        )
 
     def __eq__(self, other):
         return all((self.stem == other.stem,
