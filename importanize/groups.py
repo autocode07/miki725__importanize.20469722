@@ -95,7 +95,9 @@ class LocalGroup(BaseImportGroup):
 
 
 class RemainderGroup(BaseImportGroup):
+
     def should_add_statement(self, statement):
+        """TODO: Implement this function"""
         return True
 
 
