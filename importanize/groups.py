@@ -142,14 +142,6 @@ class ImportGroups(object):
                 added = True
                 break
 
-        if not added:
-            msg = ('Import statement was not added into '
-                   'any of the import groups. '
-                   'Perhaps you can consider adding '
-                   '"remaining" import group which will '
-                   'catch all remaining import statements.')
-            raise ValueError(msg)
-
     def as_string(self):
         sep = self.file_artifacts.get('sep', '\n') * 2
         return sep.join(filter(
