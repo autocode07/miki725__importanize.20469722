@@ -86,7 +86,8 @@ class PackagesGroup(BaseImportGroup):
             raise ValueError(msg)
 
     def should_add_statement(self, statement):
-        return statement.root_module in self.config.get('packages', [])
+        """TODO: Implement this function"""
+        return statement.root_module in self.config['packages']
 
 
 class LocalGroup(BaseImportGroup):
@@ -95,7 +96,9 @@ class LocalGroup(BaseImportGroup):
 
 
 class RemainderGroup(BaseImportGroup):
+
     def should_add_statement(self, statement):
+        """TODO: Implement this function"""
         return True
 
 
