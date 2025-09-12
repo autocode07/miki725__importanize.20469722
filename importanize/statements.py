@@ -207,12 +207,28 @@ class ImportStatement(ComparatorMixin):
         Combined two import statements into a single statement.
         This requires both import statements to have the same stem.
         """
-        assert self.stem == other.stem
-
+        if self.stem != other.stem:
+            raise ValueError("Cannot combine import statements with different stems")
+    
+        # Combine line numbers
+        combined_line_numbers = self.line_numbers + other.line_numbers
+    
+        # Combine leafs
+        combined_leafs = self.leafs + other.leafs
+    
+        # Combine comments
+        combined_comments = self.comments + other.comments
+    
+        # Combine file artifacts
+        combined_file_artifacts = self.file_artifacts.copy()
+        combined_file_artifacts.update(other.file_artifacts)
+    
         return ImportStatement(
-            line_numbers=self.line_numbers + other.line_numbers,
+            line_numbers=combined_line_numbers,
             stem=self.stem,
-            leafs=self.leafs + other.leafs,
+            leafs=combined_leafs,
+            comments=combined_comments,
+            file_artifacts=combined_file_artifacts
         )
 
     def __eq__(self, other):
