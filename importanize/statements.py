@@ -83,7 +83,7 @@ class ImportLeaf(ComparatorMixin):
 
 
 @python_2_unicode_compatible
-class ImportStatement(ComparatorMixin):
+class ImportStatement():
     """
     Data-structure to store information about
     each import statement.
