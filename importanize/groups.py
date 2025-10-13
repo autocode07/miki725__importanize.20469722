@@ -120,10 +120,6 @@ class ImportGroups(object):
         ))))
 
     def add_group(self, config):
-        if 'type' not in config:
-            msg = ('"type" must be specified in '
-                   'import group config')
-            raise ValueError(msg)
 
         if config['type'] not in GROUP_MAPPING:
             msg = ('"{}" is not supported import group')
