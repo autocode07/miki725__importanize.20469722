@@ -52,10 +52,8 @@ class BaseImportGroup(object):
         raise NotImplementedError
 
     def add_statement(self, statement):
-        if self.should_add_statement(statement):
-            self.statements.append(statement)
-            return True
-        return False
+        """TODO: Implement this function"""
+        pass
 
     def as_string(self):
         sep = self.file_artifacts.get('sep', '\n')
