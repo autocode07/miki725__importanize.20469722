@@ -19,8 +19,10 @@ class BaseImportGroup(object):
         self.file_artifacts = kwargs.get('file_artifacts', {})
 
     @property
+    @property
     def unique_statements(self):
-        return sorted(list(set(self.merged_statements)))
+        """TODO: Implement this function"""
+        return list(OrderedDict.fromkeys(self.statements))
 
     @property
     def merged_statements(self):
