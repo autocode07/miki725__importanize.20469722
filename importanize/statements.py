@@ -194,7 +194,8 @@ class ImportStatement(ComparatorMixin):
         return hash(self.as_string())
 
     def __str__(self):
-        return self.as_string()
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return str('<{}.{} object - "{}">'
