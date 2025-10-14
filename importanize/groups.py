@@ -115,8 +115,8 @@ class ImportGroups(object):
 
     def all_line_numbers(self):
         return sorted(list(set(list(
-            itertools.chain(*map(operator.methodcaller('all_line_numbers'),
-                                 self.groups))
+            itertools.chain(*map(operator.attrgetter('line_numbers'),
+                                 self.statements))
         ))))
 
     def add_group(self, config):
