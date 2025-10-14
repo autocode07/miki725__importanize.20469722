@@ -122,7 +122,20 @@ class ImportStatement(ComparatorMixin):
         determine to which import group this import
         belongs to.
         """
-        return self.stem.split('.', 1)[0]
+        if self.stem.startswith('.'):
+            # Handle relative imports
+            match = DOTS.match(self.stem)
+            if match:
+                dots, module_path = match.groups()
+                if module_path:
+                    return module_path.split('.')[0]
+                else:
+                    return ''
+            else:
+                return self.stem.split('.')[0]
+        else:
+            # Handle absolute imports
+            return self.stem.split('.')[0]
 
     def as_string(self):
         if not self.leafs:
